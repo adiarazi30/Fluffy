@@ -1,0 +1,163 @@
+/* ---------------------------------------------------- */
+/* 0. BASE STYLES AND RESETS */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(180deg, #c8f3cb 0%, #b5ecb8 40%, #e6ffe9 100%);
+    color: #234d25;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------------------------------------------------- */
+/* 1. HERO HEADER */
+.site-header {
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    color: #1b5e20;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: url("fluffy1.JPEG");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,255,255,0.20);
+    z-index: 1;
+}
+
+.site-header h1, .site-header p {
+    position: relative;
+    z-index: 2;
+}
+
+.site-header h1 { font-size: 3.8em; font-weight: 700; color: #145a20; text-shadow: 0 0 10px #fff,0 0 5px #fff; }
+.site-header p { font-size: 1.6em; margin-top:10px; font-weight:500; color:#1b5e20; text-shadow:0 0 5px #fff; }
+
+/* ---------------------------------------------------- */
+/* 2. NAVIGATION BAR */
+.navbar { position: fixed; top: 20px; left: 20px; z-index: 10000; }
+.menu-btn {
+    background-color: #4caf50; color:white; border:none; border-radius:12px;
+    padding:12px 20px; font-size:16px; cursor:pointer; box-shadow:0 3px 8px rgba(0,0,0,0.2);
+    transition:all 0.3s ease;
+}
+.menu-btn:hover { background-color:#43a047; transform:scale(1.05);}
+.menu-content {
+    position:absolute; top:55px; left:0;
+    background-color:#fff; border-radius:12px; box-shadow:0 6px 16px rgba(0,0,0,0.15);
+    display:none; flex-direction:column; min-width:220px;
+}
+.navbar.active .menu-content { display:flex; }
+.menu-content a { color:#2e7d32; padding:14px 18px; text-decoration:none; font-weight:500; transition: background 0.2s; }
+.menu-content a:hover { background-color:#e8f5e9; }
+
+/* ---------------------------------------------------- */
+/* 3. MAIN CONTENT */
+main {
+    max-width:900px; margin:80px auto; background:rgba(255,255,255,0.97);
+    padding:50px 60px; border-radius:22px; box-shadow:0 10px 40px rgba(0,60,0,0.35);
+    text-align:left; backdrop-filter:blur(3px);
+}
+
+/* כותרות אחידות */
+main h1,h2,h3 {
+    color:white; font-weight:700; margin:50px auto 25px auto;
+    background-color:#4caf50; padding:12px 30px; border-radius:50px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2); text-align:center; display:block; max-width:80%;
+}
+
+main h1:first-of-type { text-align:center; }
+main h1{font-size:2.5em;margin-top:0;} 
+main h2{font-size:2em;} 
+main h3{font-size:1.5em;margin-bottom:50px;}
+main h1:hover,main h2:hover,main h3:hover { transform:translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.3);}
+
+/* פסקאות אחידות, קריאות */
+p,ul {
+    line-height:2;
+    font-size:1.1em;
+    color:#383838;
+    max-width:90%;
+    margin:0 auto 20px auto;
+}
+main p br { margin-bottom: 8px; display:block; }
+main p u{color:#e53935; font-weight:700;}
+a{color:#2e7d32;text-decoration:none;transition:color 0.2s;}
+a:hover{text-decoration:underline;color:#4caf50;}
+
+/* ---------------------------------------------------- */
+/* 4. IMAGES */
+.header-image,.side-image { 
+    width:650px; 
+    height:300px; 
+    object-fit:cover; 
+    border-radius:15px; 
+    border:3px solid #4caf50; 
+    box-shadow:0 6px 20px rgba(0,0,0,0.3); 
+    display:block; 
+    transition:transform 0.3s;
+}
+.header-image:hover,.side-image:hover { transform:translateY(-5px) scale(1.05); box-shadow:0 8px 25px rgba(0,0,0,0.4); }
+
+/* ---------------------------------------------------- */
+/* 5. IMAGE ROWS */
+.image-row { display:flex; justify-content:center; align-items:flex-start; gap:12px; margin:30px auto; flex-wrap:wrap; }
+
+/* ---------------------------------------------------- */
+/* 6. CAROUSEL */
+.carousel-container { position:relative; width:200%; max-width:400px; margin:30px auto; overflow:hidden; border-radius:15px; background:#f1f1f1; }
+.carousel-track { display:flex; transition:transform 0.4s ease-in-out; width:100%; }
+.carousel-slide { min-width:100%; box-sizing:border-box; }
+.carousel-slide img { width:100%; height:auto; object-fit:cover; border-radius:15px; border:5px solid #2e7d32; box-shadow:0 8px 25px rgba(0,0,0,0.35);}
+.carousel-button { position:absolute; top:50%; transform:translateY(-50%); background-color:rgba(76,175,80,0.8); border:none; color:white; font-size:2em; padding:10px 15px; cursor:pointer; border-radius:50%; z-index:10;}
+.carousel-button:hover { background-color:rgba(76,175,80,1);}
+.carousel-button.prev { left:10px;}
+.carousel-button.next { right:10px;}
+
+/* ---------------------------------------------------- */
+/* 7. CONTACT INFO */
+.contact-info {
+    background-color:#e8f5e9;
+    border-left:5px solid #4caf50;
+    padding:15px 20px;
+    border-radius:12px;
+    max-width:400px;
+    margin:20px auto;
+    text-align:left;
+    font-weight:500;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+}
+.contact-info a { color:#2e7d32; font-weight:600; text-decoration:none; transition:color 0.2s ease; }
+.contact-info a:hover { color:#145a20; text-decoration:underline; }
+
+/* ---------------------------------------------------- */
+/* 8. MEDIA QUERIES */
+@media (max-width:768px){
+    .site-header{height:60vh;}
+    .site-header h1{font-size:2.5em;}
+    .site-header p{font-size:1.2em;}
+    main{margin:40px auto;padding:30px 20px;}
+    main h1{font-size:2.2em;} 
+    main h2{font-size:1.8em;} 
+    main h3{font-size:1.5em;padding:10px 20px;}
+    .header-image,.side-image{width:85%; max-width:260px;}
+    .image-row{flex-direction:column; align-items:center; gap:10px;}
+    .carousel-slide img{width:100%;}
+}
